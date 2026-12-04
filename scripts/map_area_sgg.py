@@ -107,7 +107,9 @@ def match(sido, area, sgg):
     if area in MANUAL:
         return MANUAL[area]
     if sido is None:
-        return []
+        # 상위구역 없이 '울산'처럼 시도 이름만 오면 그 시도 전체 → 쉼터 데이터에 있는 모든 시군구.
+        whole = SIDO.get(area)
+        return [(whole, g) for g in sorted(sgg.get(whole, ()))] if whole else []
     if sido == "세종특별자치시":
         return [(sido, sido)]
     names = stems(area)
